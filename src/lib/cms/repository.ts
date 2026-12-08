@@ -137,6 +137,26 @@ export async function insertCollectionRow(
   return { ok: true, data: data as Record<string, unknown> };
 }
 
+/** Write `sort_order` 1..n following the given id order. */
+export async function reorderCollectionRows(
+  table: string,
+  ids: string[]
+): Promise<CmsResult<null>> {
+  const result = adminClient();
+  if (!result.ok) return result;
+  const client = result.client;
+
+  const updates = await Promise.all(
+    ids.map((id, index) =>
+      client.from(table).update({ sort_order: index + 1 }).eq("id", id)
+    )
+  );
+
+  const failed = updates.find((update) => update.error);
+  if (failed?.error) return { ok: false, error: failed.error.message };
+  return { ok: true, data: null };
+}
+
 export async function deleteCollectionRow(
   table: string,
   id: string

@@ -7,7 +7,7 @@
 export const facilities = {
   /* ── Cikarang Manufacturing Hub ── */
   eyebrow: "Manufacturing",
-  headline: "Built as a high-capability\nproduction hub.",
+  headline: "Built as a high-capability\nproduction hub",
   sub: "Engineered for precision and consistency, our facility integrates GMP-aligned workflows, sterile production capabilities, and a modular design that scales with global demand.",
   subExtended:
     "Our expansive Cikarang facility represents the pinnacle of modern biopharmaceutical production. Built to strict international GMP standards, this highly automated plant ensures absolute safety, sterility, and purity in every single vial. With the capacity to produce 6.5 million vials annually, we are fully equipped to meet both domestic needs and massive global demand.",

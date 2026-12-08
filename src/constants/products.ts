@@ -86,7 +86,7 @@ export const products: Product[] = [
       "A high-purity formulation engineered through advanced biotechnology.",
     description:
       "Designed to deliver natural, precise, and highly reliable aesthetic outcomes for global practitioners through pharmaceutical-grade process control.",
-    specHeadline: "Engineered for Precision. Trusted Worldwide.",
+    specHeadline: "Engineered for Precision. Trusted Worldwide",
     specEyebrow: "Premium Purity",
     imageSrc: "/images/products/selatoxin.png",
     imageAlt: "SELATOXIN 100 Units Botulinum Toxin Type A vial",

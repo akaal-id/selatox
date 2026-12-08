@@ -69,6 +69,12 @@ export default async function AdminTableSegmentsPage({ params }: AdminTableSegme
             label={config.label}
             description={config.description}
             rows={result.rows}
+            sortable={config.sortable}
+            featured={
+              config.slug === "news"
+                ? { count: 3, label: "Recommended" }
+                : undefined
+            }
           />
         )}
       </>

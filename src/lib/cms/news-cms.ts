@@ -127,8 +127,23 @@ export function newsSortTimestamp(row: Record<string, unknown>): number {
   return Number.isNaN(time) ? 0 : time;
 }
 
-export function sortNewsRowsByPublishDate(
+/** Manual position set by drag and drop in the CMS. Missing or invalid → 0 (top). */
+export function newsSortOrder(row: Record<string, unknown>): number {
+  const value = Number(row.sort_order);
+  return Number.isFinite(value) ? value : 0;
+}
+
+/**
+ * Display order for news: manual `sort_order` ascending, then newest publish
+ * date first. New articles get `sort_order` 0, so they appear at the top until
+ * an editor moves them. Rows without the column fall back to date order.
+ */
+export function sortNewsRows(
   rows: Record<string, unknown>[]
 ): Record<string, unknown>[] {
-  return [...rows].sort((a, b) => newsSortTimestamp(b) - newsSortTimestamp(a));
+  return [...rows].sort(
+    (a, b) =>
+      newsSortOrder(a) - newsSortOrder(b) ||
+      newsSortTimestamp(b) - newsSortTimestamp(a)
+  );
 }

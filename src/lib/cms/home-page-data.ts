@@ -9,7 +9,7 @@ import type { NewsArticle } from "@/constants/news";
 import type { HomePageRow } from "@/lib/cms/home";
 import { normalizeMediaSrc } from "@/lib/cms/media-url";
 import { mapCareerRow, mapNewsRow, mapProductRow } from "@/lib/cms/mappers";
-import { sortNewsRowsByPublishDate } from "@/lib/cms/news-cms";
+import { sortNewsRows } from "@/lib/cms/news-cms";
 import { createPublicClient } from "@/lib/supabase/public";
 
 export type HeroContent = {
@@ -64,6 +64,8 @@ export type ManufacturingPillarContent = {
 
 export type ManufacturingContent = {
   video: string;
+  /** Thumbnail before playback. Empty → the browser shows the first frame. */
+  poster: string;
   eyebrow: string;
   headline: string;
   sub: string;
@@ -124,7 +126,7 @@ function buildFallbackContent(): HomePageContent {
   return {
     hero: {
       video: "/videos/hero.mp4",
-      headline: "Created by Science.\nInspired by Beauty.",
+      headline: "Created by Science\nInspired by Beauty",
       sub: "Advancing the future of aesthetic medicine through innovative biotechnology, world-class manufacturing, and global partnerships.",
       button1: { label: "Explore Products", href: `/products/${products[0]?.slug ?? "selatoxin"}` },
       button2: { label: "About Us", href: "/about" },
@@ -138,7 +140,7 @@ function buildFallbackContent(): HomePageContent {
       stats: [
         { value: "40+", label: "Partner Countries", accent: "blue" },
         { value: "GMP", label: "Certified Facility", accent: "green" },
-        { value: "Halal", label: "Certified", accent: "blue" },
+        { value: "Halal", label: "Certification On Progress", accent: "blue" },
         { value: "Global", label: "Safety Standards", accent: "green" },
       ],
     },
@@ -173,12 +175,13 @@ function buildFallbackContent(): HomePageContent {
     business: {
       backgroundImage: "/images/hero-3.webp",
       eyebrow: "Our Business",
-      headline: "Clinical Science,\nBuilt For Global Aesthetics.",
+      headline: "Clinical Science,\nBuilt For Global Aesthetics",
       sub: "We develop precision toxin formulations and partner with leading clinics worldwide to bring trusted, scalable aesthetic solutions to every market we serve.",
       cta: { label: "Explore Our Research", href: "/our-business" },
     },
     manufacturing: {
       video: facilities.video,
+      poster: "",
       eyebrow: facilities.eyebrow,
       headline: facilities.headline,
       sub: facilities.sub,
@@ -190,7 +193,7 @@ function buildFallbackContent(): HomePageContent {
     },
     rnd: {
       eyebrow: "R&D Center",
-      headline: 'Advancing our <em class="headline-accent">clinical pipeline.</em>',
+      headline: 'Advancing our <em class="headline-accent">clinical pipeline</em>',
       sub: "Core research programs across formulation, process development, and clinical readiness.",
       programs: researchFields.map((field) => ({
         title: field.title,
@@ -201,7 +204,7 @@ function buildFallbackContent(): HomePageContent {
     },
     careers: {
       eyebrow: "Careers",
-      headline: 'Build what\'s next, <em class="headline-accent">with us.</em>',
+      headline: 'Build what\'s next, <em class="headline-accent">with us</em>',
       sub: "We're assembling a team of scientists, strategists, and operators who believe the next era of bio-aesthetics will be engineered in Indonesia — and shared with the world.",
       jobs: jobListings
         .filter((job) => job.status !== "Closed")
@@ -209,7 +212,7 @@ function buildFallbackContent(): HomePageContent {
         .slice(0, 3),
     },
     newsroom: {
-      headline: "Latest Updates & Insights.",
+      headline: "Latest Updates & Insights",
       articles: newsArticles.slice(0, 5),
     },
   };
@@ -303,6 +306,7 @@ function mapHomeRow(row: HomePageRow, fallback: HomePageContent): HomePageConten
     },
     manufacturing: {
       video: row.manufacturing_video || fallback.manufacturing.video,
+      poster: row.manufacturing_video_poster || fallback.manufacturing.poster,
       eyebrow: row.manufacturing_eyebrow || fallback.manufacturing.eyebrow,
       headline: row.manufacturing_headline || fallback.manufacturing.headline,
       sub: row.manufacturing_sub || fallback.manufacturing.sub,
@@ -377,8 +381,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
         .from("news")
         .select("*")
         .eq("status", "published")
-        .order("created_at", { ascending: false })
-        .limit(12),
+        .order("created_at", { ascending: false }),
       client
         .from("rnd")
         .select("*")
@@ -405,7 +408,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
   }
 
   if (newsResult.data?.length) {
-    content.newsroom.articles = sortNewsRowsByPublishDate(newsResult.data)
+    content.newsroom.articles = sortNewsRows(newsResult.data)
       .slice(0, 5)
       .map(mapNewsRow);
   }

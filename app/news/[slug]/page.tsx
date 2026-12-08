@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getNewsDescription } from "@/constants/news";
-import { getNewsBySlug, getNewsSlugs } from "@/lib/cms/public-content";
+import {
+  getNewsBySlug,
+  getNewsSlugs,
+  getRecommendedNewsArticles,
+} from "@/lib/cms/public-content";
 import { NewsDetail } from "./news-detail";
 
 export const revalidate = 30;
@@ -27,8 +31,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function NewsArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const article = await getNewsBySlug(slug);
+  const [article, relatedArticles] = await Promise.all([
+    getNewsBySlug(slug),
+    getRecommendedNewsArticles(slug, 3),
+  ]);
   if (!article) notFound();
 
-  return <NewsDetail article={article} />;
+  return <NewsDetail article={article} relatedArticles={relatedArticles} />;
 }

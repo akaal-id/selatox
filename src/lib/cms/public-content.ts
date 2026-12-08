@@ -36,7 +36,7 @@ import {
   mapRoadmapRow,
   mapRndRow,
 } from "@/lib/cms/mappers";
-import { sortNewsRowsByPublishDate } from "@/lib/cms/news-cms";
+import { sortNewsRows } from "@/lib/cms/news-cms";
 import {
   fetchPublicCollection,
   fetchPublicSingleton,
@@ -1069,7 +1069,7 @@ function buildFallbackManufacturingContent(): ManufacturingPageContent {
     process: {
       imageSrc: "/images/our-business/facility-main.webp",
       imageAlt: "Automated pharmaceutical processing line",
-      headline: "Absolute Purity. Fully Automated.",
+      headline: "Absolute Purity. Fully Automated",
       sub: "Perfection requires total control. Our manufacturing hub is equipped with the industry's most innovative aseptic manufacturing systems, designed to completely prevent contamination at every single stage of production. Utilizing a fully automated lyophilization and high-speed filling process, we guarantee flawless consistency and the highest pharmaceutical quality in every vial we produce.",
     },
     quality: {
@@ -1178,7 +1178,16 @@ export async function getNewsArticles(): Promise<NewsArticle[]> {
   });
 
   if (!rows.length) return newsArticles;
-  return sortNewsRowsByPublishDate(rows).map(mapNewsRow);
+  return sortNewsRows(rows).map(mapNewsRow);
+}
+
+/** Top of the CMS news order, skipping the article being read. */
+export async function getRecommendedNewsArticles(
+  excludeSlug: string,
+  limit = 3
+): Promise<NewsArticle[]> {
+  const articles = await getNewsArticles();
+  return articles.filter((article) => article.slug !== excludeSlug).slice(0, limit);
 }
 
 export async function getNewsBySlug(slug: string): Promise<NewsArticle | null> {

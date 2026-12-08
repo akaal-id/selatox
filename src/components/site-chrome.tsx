@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/navbar/navbar";
 import { Footer } from "@/components/footer/Footer";
+import type { FooterContent } from "@/lib/cms/footer-content";
 
 function isAdminLoginPath(pathname: string | null) {
   return pathname === "/admin/login" || pathname === "/admin/login/";
@@ -18,12 +19,12 @@ export function SiteNavbar() {
   return <Navbar />;
 }
 
-export function SiteFooter() {
+export function SiteFooter({ content }: { content: FooterContent }) {
   const pathname = usePathname();
 
   if (isAdminLoginPath(pathname)) {
     return null;
   }
 
-  return <Footer />;
+  return <Footer content={content} />;
 }

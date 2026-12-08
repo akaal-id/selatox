@@ -22,6 +22,11 @@ export default async function AdminTableLayout({ children, params }: AdminTableL
         <div className={styles.emptyState}>
           <p className={styles.title}>Could not load page</p>
           <p className={styles.lead}>{result.error}</p>
+          {config.table === "footer" ? (
+            <p className={styles.lead}>
+              Run <code>sql/footer-and-video-thumbnail.sql</code> in Supabase to create the footer table.
+            </p>
+          ) : null}
         </div>
       );
     }

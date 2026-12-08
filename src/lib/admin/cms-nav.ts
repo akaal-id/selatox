@@ -23,6 +23,7 @@ export const CMS_EDITOR_SLUGS = new Set([
   "ethics",
   "newsroom",
   "openings",
+  "footer",
   "products",
   "news",
   "careers",
@@ -50,7 +51,7 @@ export function getHomeNavSections() {
   }));
 }
 
-const OTHER_SINGLETON_SLUGS = new Set(["contact"]);
+const OTHER_SINGLETON_SLUGS = new Set(["contact", "footer"]);
 
 export function getCmsNavGroups(): {
   pages: CmsTableConfig[];

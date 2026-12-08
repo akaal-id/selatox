@@ -534,6 +534,26 @@ const PAGE_SECTIONS: PageSectionsConfig[] = [
     ],
   },
   {
+    slug: "footer",
+    label: "Footer",
+    defaultSectionId: "brand",
+    sections: [
+      {
+        id: "brand",
+        title: "Brand block",
+        description:
+          "The large element above the footer links, on every page. Leave the statement empty to show the Selatox logo.",
+        keys: ["brand_headline"],
+      },
+      {
+        id: "company",
+        title: "Company details",
+        description: "Representative, address, and contact shown under PT SELATOX BIO PHARMA on every page.",
+        keys: ["representative_name", "contact_email", "contact_phone", "company_address"],
+      },
+    ],
+  },
+  {
     slug: "openings",
     label: "Openings Page",
     defaultSectionId: "header",

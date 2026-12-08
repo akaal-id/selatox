@@ -3,11 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Calendar, ChevronLeft, Tag } from "lucide-react";
 import {
   getNewsHref,
-  getRecentNewsArticles,
   type NewsArticle,
 } from "@/constants/news";
 import { NewsCard } from "@/components/newscard/newscard";
@@ -16,6 +15,8 @@ import styles from "./news-detail.module.css";
 
 type NewsDetailProps = {
   article: NewsArticle;
+  /** Top articles from the CMS news order, excluding this one. */
+  relatedArticles: NewsArticle[];
 };
 
 const CATEGORY_CLASS: Record<NewsArticle["category"], string> = {
@@ -33,17 +34,12 @@ function NewsBody({ html }: { html: string }) {
   );
 }
 
-export function NewsDetail({ article }: NewsDetailProps) {
+export function NewsDetail({ article, relatedArticles }: NewsDetailProps) {
   const router = useRouter();
   const heroRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLElement>(null);
   const [heroInView, setHeroInView] = useState(false);
   const [bodyInView, setBodyInView] = useState(false);
-
-  const relatedArticles = useMemo(
-    () => getRecentNewsArticles(article.slug, 3),
-    [article.slug]
-  );
 
   useEffect(() => {
     const targets: [React.RefObject<HTMLElement | null>, (v: boolean) => void][] =
@@ -145,7 +141,7 @@ export function NewsDetail({ article }: NewsDetailProps) {
           <div className={styles.related}>
             <div className={styles.relatedHeader}>
               <span className={styles.relatedEyebrow}>More from the newsroom</span>
-              <h3 className={styles.relatedTitle}>Related updates</h3>
+              <h3 className={styles.relatedTitle}>Recommended articles</h3>
             </div>
             <ul className={styles.relatedGrid}>
               {relatedArticles.map((item) => (

@@ -62,6 +62,8 @@ export function inferFieldType(key: string): CmsFieldType {
 
 export function fieldLabel(key: string): string {
   if (key === "values_title") return "Values section title";
+  if (key === "brand_headline") return "Statement (replaces the large logo)";
+  if (key === "representative_name") return "Representative";
   return key
     .replace(/_/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
@@ -81,6 +83,15 @@ export function isLockedField(key: string): boolean {
 export function fieldHint(key: string): string | undefined {
   if (key === "slug") {
     return "Part of the public web address. Locked to keep existing links working — ask a developer to change it.";
+  }
+  if (key === "brand_headline") {
+    return "For example a company tagline. Press Enter for a new line. Leave empty to show the logo.";
+  }
+  if (key === "contact_phone") {
+    return "Shown as a tap-to-call link, e.g. +62 21 1234 5678. Leave empty to hide.";
+  }
+  if (key === "contact_email") {
+    return "Shown as an email link. Leave empty to hide.";
   }
   if (key === "published_at") {
     return "Optional. Leave blank to use the creation date on the public news page.";

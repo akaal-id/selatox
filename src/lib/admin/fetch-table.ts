@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sortNewsRows } from "@/lib/cms/news-cms";
 import type { CmsTableConfig } from "./cms-tables";
 
 export type TableFetchResult =
@@ -31,9 +32,12 @@ export async function fetchCmsTable(
     return { ok: false, error: error.message };
   }
 
+  const rows = (data ?? []) as Record<string, unknown>[];
+
   return {
     ok: true,
-    rows: (data ?? []) as Record<string, unknown>[],
+    // News order is manual (sort_order) with publish date as tie-breaker, same as the public site.
+    rows: config.table === "news" ? sortNewsRows(rows) : rows,
     count: count ?? data?.length ?? 0,
   };
 }

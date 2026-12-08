@@ -4,15 +4,9 @@ import { useScrollToTop } from "@/hooks/useScrollToTop";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
+import { RichHeadline } from "@/components/cms/rich-text";
+import { FOOTER_FALLBACK, type FooterContent } from "@/lib/cms/footer-content";
 import footerStyles from "./footer.module.css";
-
-// 1. Corporate Data Object
-const corporateData = {
-    tradeName: "PT. Selatox Bio Pharma",
-    representative: "Dr. Jonathan Doe",
-    address: "Jl. Sudirman Kav 50, Jakarta Selatan 12190, Indonesia",
-    contact: "contact@selatox.com | +62 21 1234 5678",
-};
 
 const sitemapData = [
     { label: "Home", href: "/" },
@@ -37,23 +31,34 @@ const legalData = [
     { label: "LinkedIn", href: "https://linkedin.com", target: "_blank" as const },
 ];
 
-export const Footer = () => {
+type FooterProps = {
+    content?: FooterContent;
+};
+
+export const Footer = ({ content = FOOTER_FALLBACK }: FooterProps) => {
     const scrollToTop = useScrollToTop();
+    const phoneHref = content.contactPhone.replace(/[^\d+]/g, "");
 
     return (
         <footer className={footerStyles.footerWrapper}>
-                {/* Top Layer: Massive Brand Element */}
+                {/* Top Layer: brand statement from the CMS, or the large logo when empty */}
                 <div className={footerStyles.topLayer}>
                     <div className={footerStyles.container}>
-                        <div className={footerStyles.logoWrapper}>
-                            <Image
-                                src="/assets/Selatox Logo.svg"
-                                alt="Selatox Logo"
-                                width={602}
-                                height={101}
-                                className={footerStyles.logo}
-                            />
-                        </div>
+                        {content.brandHeadline ? (
+                            <p className={footerStyles.brandHeadline}>
+                                <RichHeadline content={content.brandHeadline} />
+                            </p>
+                        ) : (
+                            <div className={footerStyles.logoWrapper}>
+                                <Image
+                                    src="/assets/Selatox Logo.svg"
+                                    alt="Selatox Logo"
+                                    width={602}
+                                    height={101}
+                                    className={footerStyles.logo}
+                                />
+                            </div>
+                        )}
                     </div>
                 </div>
 
@@ -63,9 +68,25 @@ export const Footer = () => {
                         <div className={footerStyles.corporateColumn}>
                             <h3 className={footerStyles.eyebrow}>PT SELATOX BIO PHARMA</h3>
                             <div className={`${footerStyles.colContent} ${footerStyles.corporateText}`}>
-                                <p>Representative: {corporateData.representative}</p>
-                                <p>{corporateData.address}</p>
-                                <p>{corporateData.contact}</p>
+                                {content.representativeName ? (
+                                    <p>Representative: {content.representativeName}</p>
+                                ) : null}
+                                {content.companyAddress ? <p>{content.companyAddress}</p> : null}
+                                {content.contactEmail || content.contactPhone ? (
+                                    <p>
+                                        {content.contactEmail ? (
+                                            <a href={`mailto:${content.contactEmail}`} className={footerStyles.contactLink}>
+                                                {content.contactEmail}
+                                            </a>
+                                        ) : null}
+                                        {content.contactEmail && content.contactPhone ? " | " : null}
+                                        {content.contactPhone ? (
+                                            <a href={`tel:${phoneHref}`} className={footerStyles.contactLink}>
+                                                {content.contactPhone}
+                                            </a>
+                                        ) : null}
+                                    </p>
+                                ) : null}
                             </div>
                         </div>
 
@@ -139,7 +160,7 @@ export const Footer = () => {
                 <div className={footerStyles.container}>
                     <div className={footerStyles.bottomLayer}>
                         <div>
-                            © {new Date().getFullYear()} {corporateData.tradeName}. All Rights Reserved.
+                            © {new Date().getFullYear()} {content.tradeName}. All Rights Reserved.
                         </div>
                         <button onClick={scrollToTop} className={footerStyles.backToTop} aria-label="Back to top">
                             Back to Top

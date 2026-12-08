@@ -94,7 +94,7 @@ INSERT INTO public.ethics (
   is_published
 ) VALUES (
   1,
-  E'Integrity in Every Action.\nTrust in Every Partnership.',
+  E'Integrity in Every Action\nTrust in Every Partnership',
   'At Selatox, ethical management is more than a corporate principle—it is the foundation of how we operate, innovate, and grow.',
   '/images/hero-2.webp',
   'Selatox corporate ethics and compliance',

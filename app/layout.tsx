@@ -7,6 +7,7 @@ import { SiteFooter, SiteNavbar } from "@/components/site-chrome";
 import { LenisProvider } from "@/components/lenis/LenisProvider";
 import { ScrollFloater } from "@/components/scrollfloater/ScrollFloater";
 import { PageLoader } from "@/components/loader/PageLoader";
+import { getFooterContent } from "@/lib/cms/footer";
 import "@/styles/globals.css";
 
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -44,11 +45,13 @@ export const metadata: Metadata = {
 /**
  * Root layout — Required html/body. Locale-specific shell in [locale]/layout.tsx.
  */
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const footerContent = await getFooterContent();
+
   return (
     <html
       lang="en"
@@ -60,7 +63,7 @@ export default function RootLayout({
           <PageLoader />
           <SiteNavbar />
           {children}
-          <SiteFooter />
+          <SiteFooter content={footerContent} />
           <ScrollFloater />
         </LenisProvider>
         {gaMeasurementId && <GoogleAnalytics gaId={gaMeasurementId} />}

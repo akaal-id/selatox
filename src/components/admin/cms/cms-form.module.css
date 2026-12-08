@@ -605,6 +605,77 @@
   border-color: var(--neutral-70);
 }
 
+.collectionItemDragging {
+  border-color: var(--blue-100);
+  background: var(--blue-20);
+  opacity: 0.85;
+}
+
+.collectionSortHint {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--neutral-100);
+}
+
+.collectionSortControls {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.collectionDragHandle {
+  display: inline-flex;
+  padding: 0.2rem;
+  border-radius: 0.3rem;
+  color: var(--neutral-100);
+  cursor: grab;
+}
+
+.collectionDragHandle:hover {
+  background: var(--neutral-20);
+  color: var(--neutral-160);
+}
+
+.collectionDragHandle:active {
+  cursor: grabbing;
+}
+
+.collectionPosition {
+  min-width: 1.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--neutral-100);
+}
+
+.collectionMoveButtons {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.collectionMoveButton {
+  display: inline-flex;
+  padding: 0.1rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--neutral-100);
+  cursor: pointer;
+}
+
+.collectionMoveButton:hover:not(:disabled) {
+  background: var(--neutral-20);
+  color: var(--neutral-160);
+}
+
+.collectionMoveButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
 .collectionItemMain {
   display: flex;
   flex: 1;

@@ -46,6 +46,7 @@ export function ManufacturingPlan({ content }: ManufacturingPlanProps) {
             muted
             playsInline
             preload="metadata"
+            poster={content.poster || undefined}
             aria-label="Selatox manufacturing facility overview"
           >
             <source src={content.video} type="video/mp4" />

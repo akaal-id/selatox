@@ -7,6 +7,8 @@ export type CmsTableConfig = {
   description: string;
   kind: CmsTableKind;
   orderBy?: { column: string; ascending?: boolean };
+  /** Editors can drag and drop entries to set `sort_order`. */
+  sortable?: boolean;
 };
 
 export const CMS_TABLES: CmsTableConfig[] = [
@@ -74,6 +76,13 @@ export const CMS_TABLES: CmsTableConfig[] = [
     kind: "singleton",
   },
   {
+    slug: "footer",
+    table: "footer",
+    label: "Footer",
+    description: "Site-wide footer: brand block and company details",
+    kind: "singleton",
+  },
+  {
     slug: "products",
     table: "products",
     label: "Products",
@@ -88,6 +97,7 @@ export const CMS_TABLES: CmsTableConfig[] = [
     description: "Articles & press releases",
     kind: "collection",
     orderBy: { column: "created_at", ascending: false },
+    sortable: true,
   },
   {
     slug: "careers",

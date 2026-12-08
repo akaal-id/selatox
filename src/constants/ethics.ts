@@ -1,5 +1,5 @@
 export const ethicsHero = {
-  headline: "Integrity in Every Action.\nTrust in Every Partnership.",
+  headline: "Integrity in Every Action\nTrust in Every Partnership",
   subheadline:
     "At Selatox, ethical management is more than a corporate principle—it is the foundation of how we operate, innovate, and grow.",
   backgroundImage: "/images/hero-2.webp",
@@ -211,7 +211,7 @@ export const ethicsValues = [
 
 export const ethicsValuesSection = {
   eyebrow: "Our Ethical Values",
-  title: "The values that guide every decision.",
+  title: "The values that guide every decision",
 } as const;
 
 export const ethicsReportTypes = [

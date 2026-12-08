@@ -327,12 +327,3 @@ export function getNewsDescription(article: NewsArticle): string {
     .trim();
   return plain.length > 160 ? `${plain.slice(0, 157)}…` : plain;
 }
-
-export function getRecentNewsArticles(
-  excludeSlug: string,
-  limit: number
-): NewsArticle[] {
-  return newsArticles
-    .filter((article) => article.slug !== excludeSlug)
-    .slice(0, limit);
-}

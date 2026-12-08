@@ -35,6 +35,7 @@ export type HomePageRow = {
   our_business_cta_label: string;
   our_business_cta_link: string;
   manufacturing_video: string;
+  manufacturing_video_poster: string;
   manufacturing_eyebrow: string;
   manufacturing_headline: string;
   manufacturing_sub: string;
@@ -217,7 +218,13 @@ export const HOME_CMS_SECTIONS: CmsSectionDef[] = [
         key: "manufacturing_video",
         label: "Facility video",
         type: "video",
-        hint: "Upload an MP4/WebM or paste a URL.",
+        hint: "The video visitors can play on the homepage, e.g. the company profile. Upload an MP4/WebM or paste a URL.",
+      },
+      {
+        key: "manufacturing_video_poster",
+        label: "Video thumbnail",
+        type: "image",
+        hint: "Shown before the video plays. Use a wide 16:9 image. Leave empty to show the video's first frame.",
       },
       { key: "manufacturing_eyebrow", label: "Eyebrow", type: "text" },
       {
