@@ -25,7 +25,7 @@ import {
   ethicsLeadership,
 } from "@/constants/ethics";
 import { jobListings, opportunitiesPage, type JobListing } from "@/constants/opportunities";
-import { newsArticles, newsPage, type NewsArticle } from "@/constants/news";
+import { newsPage, type NewsArticle } from "@/constants/news";
 import { products as fallbackProducts, type Product } from "@/constants/products";
 import { ourBusinessManufacturing } from "@/constants/our-business";
 import { researchFields } from "@/constants/researchfields";
@@ -1177,7 +1177,7 @@ export async function getNewsArticles(): Promise<NewsArticle[]> {
     orderBy: { column: "created_at", ascending: false },
   });
 
-  if (!rows.length) return newsArticles;
+  // No placeholder fallback: articles only ever come from the CMS.
   return sortNewsRows(rows).map(mapNewsRow);
 }
 
@@ -1197,7 +1197,7 @@ export async function getNewsBySlug(slug: string): Promise<NewsArticle | null> {
   });
 
   if (rows[0]) return mapNewsRow(rows[0]);
-  return newsArticles.find((article) => article.slug === slug) ?? null;
+  return null;
 }
 
 export async function getNewsSlugs(): Promise<string[]> {

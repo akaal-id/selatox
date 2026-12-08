@@ -307,6 +307,10 @@ const newsArticlesData: Omit<NewsArticle, "slug">[] = [
   },
 ];
 
+/**
+ * Placeholder articles from development. Only used by scripts/generate-sql-seeds.ts;
+ * never render these on the site (they are not in the CMS).
+ */
 export const newsArticles: NewsArticle[] = newsArticlesData.map((article) => ({
   ...article,
   slug: slugifyTitle(article.title),
@@ -314,10 +318,6 @@ export const newsArticles: NewsArticle[] = newsArticlesData.map((article) => ({
 
 export function getNewsHref(slug: string): string {
   return `/news/${slug}`;
-}
-
-export function getNewsBySlug(slug: string): NewsArticle | undefined {
-  return newsArticles.find((article) => article.slug === slug);
 }
 
 export function getNewsDescription(article: NewsArticle): string {

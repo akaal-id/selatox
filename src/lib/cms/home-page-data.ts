@@ -1,7 +1,6 @@
 import { facilities } from "@/constants/facilities";
 import { homeValues } from "@/constants/home";
 import { jobListings } from "@/constants/opportunities";
-import { newsArticles } from "@/constants/news";
 import { products, type Product } from "@/constants/products";
 import { researchFields } from "@/constants/researchfields";
 import type { JobListing } from "@/constants/opportunities";
@@ -213,7 +212,8 @@ function buildFallbackContent(): HomePageContent {
     },
     newsroom: {
       headline: "Latest Updates & Insights",
-      articles: newsArticles.slice(0, 5),
+      // Filled from the CMS only; never show placeholder articles.
+      articles: [],
     },
   };
 }
